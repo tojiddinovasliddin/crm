@@ -38,38 +38,44 @@ export type CreatorSumAggregateOutputType = {
 
 export type CreatorMinAggregateOutputType = {
   id: number | null
-  name: string | null
+  fullname: string | null
   phone: string | null
   photo: string | null
+  login: string | null
   password: string | null
+  center_id: number | null
+  role: $Enums.Role | null
   status: $Enums.Status | null
   create_at: Date | null
   update_at: Date | null
-  center_id: number | null
 }
 
 export type CreatorMaxAggregateOutputType = {
   id: number | null
-  name: string | null
+  fullname: string | null
   phone: string | null
   photo: string | null
+  login: string | null
   password: string | null
+  center_id: number | null
+  role: $Enums.Role | null
   status: $Enums.Status | null
   create_at: Date | null
   update_at: Date | null
-  center_id: number | null
 }
 
 export type CreatorCountAggregateOutputType = {
   id: number
-  name: number
+  fullname: number
   phone: number
   photo: number
+  login: number
   password: number
+  center_id: number
+  role: number
   status: number
   create_at: number
   update_at: number
-  center_id: number
   _all: number
 }
 
@@ -86,38 +92,44 @@ export type CreatorSumAggregateInputType = {
 
 export type CreatorMinAggregateInputType = {
   id?: true
-  name?: true
+  fullname?: true
   phone?: true
   photo?: true
+  login?: true
   password?: true
+  center_id?: true
+  role?: true
   status?: true
   create_at?: true
   update_at?: true
-  center_id?: true
 }
 
 export type CreatorMaxAggregateInputType = {
   id?: true
-  name?: true
+  fullname?: true
   phone?: true
   photo?: true
+  login?: true
   password?: true
+  center_id?: true
+  role?: true
   status?: true
   create_at?: true
   update_at?: true
-  center_id?: true
 }
 
 export type CreatorCountAggregateInputType = {
   id?: true
-  name?: true
+  fullname?: true
   phone?: true
   photo?: true
+  login?: true
   password?: true
+  center_id?: true
+  role?: true
   status?: true
   create_at?: true
   update_at?: true
-  center_id?: true
   _all?: true
 }
 
@@ -209,14 +221,16 @@ export type CreatorGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type CreatorGroupByOutputType = {
   id: number
-  name: string
+  fullname: string
   phone: string
   photo: string | null
+  login: string | null
   password: string
+  center_id: number
+  role: $Enums.Role
   status: $Enums.Status
   create_at: Date
   update_at: Date
-  center_id: number
   _count: CreatorCountAggregateOutputType | null
   _avg: CreatorAvgAggregateOutputType | null
   _sum: CreatorSumAggregateOutputType | null
@@ -244,56 +258,64 @@ export type CreatorWhereInput = {
   OR?: Prisma.CreatorWhereInput[]
   NOT?: Prisma.CreatorWhereInput | Prisma.CreatorWhereInput[]
   id?: Prisma.IntFilter<"Creator"> | number
-  name?: Prisma.StringFilter<"Creator"> | string
+  fullname?: Prisma.StringFilter<"Creator"> | string
   phone?: Prisma.StringFilter<"Creator"> | string
   photo?: Prisma.StringNullableFilter<"Creator"> | string | null
+  login?: Prisma.StringNullableFilter<"Creator"> | string | null
   password?: Prisma.StringFilter<"Creator"> | string
+  center_id?: Prisma.IntFilter<"Creator"> | number
+  role?: Prisma.EnumRoleFilter<"Creator"> | $Enums.Role
   status?: Prisma.EnumStatusFilter<"Creator"> | $Enums.Status
   create_at?: Prisma.DateTimeFilter<"Creator"> | Date | string
   update_at?: Prisma.DateTimeFilter<"Creator"> | Date | string
-  center_id?: Prisma.IntFilter<"Creator"> | number
   center?: Prisma.XOR<Prisma.CentersScalarRelationFilter, Prisma.CentersWhereInput>
 }
 
 export type CreatorOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   photo?: Prisma.SortOrderInput | Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrder
+  center_id?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
-  center_id?: Prisma.SortOrder
   center?: Prisma.CentersOrderByWithRelationInput
 }
 
 export type CreatorWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  name?: string
   phone?: string
+  login?: string
   center_id?: number
   AND?: Prisma.CreatorWhereInput | Prisma.CreatorWhereInput[]
   OR?: Prisma.CreatorWhereInput[]
   NOT?: Prisma.CreatorWhereInput | Prisma.CreatorWhereInput[]
+  fullname?: Prisma.StringFilter<"Creator"> | string
   photo?: Prisma.StringNullableFilter<"Creator"> | string | null
   password?: Prisma.StringFilter<"Creator"> | string
+  role?: Prisma.EnumRoleFilter<"Creator"> | $Enums.Role
   status?: Prisma.EnumStatusFilter<"Creator"> | $Enums.Status
   create_at?: Prisma.DateTimeFilter<"Creator"> | Date | string
   update_at?: Prisma.DateTimeFilter<"Creator"> | Date | string
   center?: Prisma.XOR<Prisma.CentersScalarRelationFilter, Prisma.CentersWhereInput>
-}, "id" | "name" | "phone" | "center_id">
+}, "id" | "phone" | "login" | "center_id">
 
 export type CreatorOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   photo?: Prisma.SortOrderInput | Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrder
+  center_id?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
-  center_id?: Prisma.SortOrder
   _count?: Prisma.CreatorCountOrderByAggregateInput
   _avg?: Prisma.CreatorAvgOrderByAggregateInput
   _max?: Prisma.CreatorMaxOrderByAggregateInput
@@ -306,21 +328,25 @@ export type CreatorScalarWhereWithAggregatesInput = {
   OR?: Prisma.CreatorScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CreatorScalarWhereWithAggregatesInput | Prisma.CreatorScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Creator"> | number
-  name?: Prisma.StringWithAggregatesFilter<"Creator"> | string
+  fullname?: Prisma.StringWithAggregatesFilter<"Creator"> | string
   phone?: Prisma.StringWithAggregatesFilter<"Creator"> | string
   photo?: Prisma.StringNullableWithAggregatesFilter<"Creator"> | string | null
+  login?: Prisma.StringNullableWithAggregatesFilter<"Creator"> | string | null
   password?: Prisma.StringWithAggregatesFilter<"Creator"> | string
+  center_id?: Prisma.IntWithAggregatesFilter<"Creator"> | number
+  role?: Prisma.EnumRoleWithAggregatesFilter<"Creator"> | $Enums.Role
   status?: Prisma.EnumStatusWithAggregatesFilter<"Creator"> | $Enums.Status
   create_at?: Prisma.DateTimeWithAggregatesFilter<"Creator"> | Date | string
   update_at?: Prisma.DateTimeWithAggregatesFilter<"Creator"> | Date | string
-  center_id?: Prisma.IntWithAggregatesFilter<"Creator"> | number
 }
 
 export type CreatorCreateInput = {
-  name: string
+  fullname: string
   phone: string
   photo?: string | null
+  login?: string | null
   password: string
+  role?: $Enums.Role
   status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
@@ -329,21 +355,25 @@ export type CreatorCreateInput = {
 
 export type CreatorUncheckedCreateInput = {
   id?: number
-  name: string
+  fullname: string
   phone: string
   photo?: string | null
+  login?: string | null
   password: string
+  center_id: number
+  role?: $Enums.Role
   status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
-  center_id: number
 }
 
 export type CreatorUpdateInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,33 +382,39 @@ export type CreatorUpdateInput = {
 
 export type CreatorUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  center_id?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CreatorCreateManyInput = {
   id?: number
-  name: string
+  fullname: string
   phone: string
   photo?: string | null
+  login?: string | null
   password: string
+  center_id: number
+  role?: $Enums.Role
   status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
-  center_id: number
 }
 
 export type CreatorUpdateManyMutationInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -386,14 +422,16 @@ export type CreatorUpdateManyMutationInput = {
 
 export type CreatorUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  center_id?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CreatorListRelationFilter = {
@@ -408,14 +446,16 @@ export type CreatorOrderByRelationAggregateInput = {
 
 export type CreatorCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   photo?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  center_id?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
-  center_id?: Prisma.SortOrder
 }
 
 export type CreatorAvgOrderByAggregateInput = {
@@ -425,26 +465,30 @@ export type CreatorAvgOrderByAggregateInput = {
 
 export type CreatorMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   photo?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  center_id?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
-  center_id?: Prisma.SortOrder
 }
 
 export type CreatorMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   photo?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  center_id?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
-  center_id?: Prisma.SortOrder
 }
 
 export type CreatorSumOrderByAggregateInput = {
@@ -498,11 +542,17 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type EnumRoleFieldUpdateOperationsInput = {
+  set?: $Enums.Role
+}
+
 export type CreatorCreateWithoutCenterInput = {
-  name: string
+  fullname: string
   phone: string
   photo?: string | null
+  login?: string | null
   password: string
+  role?: $Enums.Role
   status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
@@ -510,10 +560,12 @@ export type CreatorCreateWithoutCenterInput = {
 
 export type CreatorUncheckedCreateWithoutCenterInput = {
   id?: number
-  name: string
+  fullname: string
   phone: string
   photo?: string | null
+  login?: string | null
   password: string
+  role?: $Enums.Role
   status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
@@ -550,32 +602,38 @@ export type CreatorScalarWhereInput = {
   OR?: Prisma.CreatorScalarWhereInput[]
   NOT?: Prisma.CreatorScalarWhereInput | Prisma.CreatorScalarWhereInput[]
   id?: Prisma.IntFilter<"Creator"> | number
-  name?: Prisma.StringFilter<"Creator"> | string
+  fullname?: Prisma.StringFilter<"Creator"> | string
   phone?: Prisma.StringFilter<"Creator"> | string
   photo?: Prisma.StringNullableFilter<"Creator"> | string | null
+  login?: Prisma.StringNullableFilter<"Creator"> | string | null
   password?: Prisma.StringFilter<"Creator"> | string
+  center_id?: Prisma.IntFilter<"Creator"> | number
+  role?: Prisma.EnumRoleFilter<"Creator"> | $Enums.Role
   status?: Prisma.EnumStatusFilter<"Creator"> | $Enums.Status
   create_at?: Prisma.DateTimeFilter<"Creator"> | Date | string
   update_at?: Prisma.DateTimeFilter<"Creator"> | Date | string
-  center_id?: Prisma.IntFilter<"Creator"> | number
 }
 
 export type CreatorCreateManyCenterInput = {
   id?: number
-  name: string
+  fullname: string
   phone: string
   photo?: string | null
+  login?: string | null
   password: string
+  role?: $Enums.Role
   status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
 }
 
 export type CreatorUpdateWithoutCenterInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -583,10 +641,12 @@ export type CreatorUpdateWithoutCenterInput = {
 
 export type CreatorUncheckedUpdateWithoutCenterInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -594,10 +654,12 @@ export type CreatorUncheckedUpdateWithoutCenterInput = {
 
 export type CreatorUncheckedUpdateManyWithoutCenterInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -607,56 +669,64 @@ export type CreatorUncheckedUpdateManyWithoutCenterInput = {
 
 export type CreatorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  name?: boolean
+  fullname?: boolean
   phone?: boolean
   photo?: boolean
+  login?: boolean
   password?: boolean
+  center_id?: boolean
+  role?: boolean
   status?: boolean
   create_at?: boolean
   update_at?: boolean
-  center_id?: boolean
   center?: boolean | Prisma.CentersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["creator"]>
 
 export type CreatorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  name?: boolean
+  fullname?: boolean
   phone?: boolean
   photo?: boolean
+  login?: boolean
   password?: boolean
+  center_id?: boolean
+  role?: boolean
   status?: boolean
   create_at?: boolean
   update_at?: boolean
-  center_id?: boolean
   center?: boolean | Prisma.CentersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["creator"]>
 
 export type CreatorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  name?: boolean
+  fullname?: boolean
   phone?: boolean
   photo?: boolean
+  login?: boolean
   password?: boolean
+  center_id?: boolean
+  role?: boolean
   status?: boolean
   create_at?: boolean
   update_at?: boolean
-  center_id?: boolean
   center?: boolean | Prisma.CentersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["creator"]>
 
 export type CreatorSelectScalar = {
   id?: boolean
-  name?: boolean
+  fullname?: boolean
   phone?: boolean
   photo?: boolean
+  login?: boolean
   password?: boolean
+  center_id?: boolean
+  role?: boolean
   status?: boolean
   create_at?: boolean
   update_at?: boolean
-  center_id?: boolean
 }
 
-export type CreatorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "photo" | "password" | "status" | "create_at" | "update_at" | "center_id", ExtArgs["result"]["creator"]>
+export type CreatorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullname" | "phone" | "photo" | "login" | "password" | "center_id" | "role" | "status" | "create_at" | "update_at", ExtArgs["result"]["creator"]>
 export type CreatorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CentersDefaultArgs<ExtArgs>
 }
@@ -674,14 +744,16 @@ export type $CreatorPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    name: string
+    fullname: string
     phone: string
     photo: string | null
+    login: string | null
     password: string
+    center_id: number
+    role: $Enums.Role
     status: $Enums.Status
     create_at: Date
     update_at: Date
-    center_id: number
   }, ExtArgs["result"]["creator"]>
   composites: {}
 }
@@ -1107,14 +1179,16 @@ export interface Prisma__CreatorClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface CreatorFieldRefs {
   readonly id: Prisma.FieldRef<"Creator", 'Int'>
-  readonly name: Prisma.FieldRef<"Creator", 'String'>
+  readonly fullname: Prisma.FieldRef<"Creator", 'String'>
   readonly phone: Prisma.FieldRef<"Creator", 'String'>
   readonly photo: Prisma.FieldRef<"Creator", 'String'>
+  readonly login: Prisma.FieldRef<"Creator", 'String'>
   readonly password: Prisma.FieldRef<"Creator", 'String'>
+  readonly center_id: Prisma.FieldRef<"Creator", 'Int'>
+  readonly role: Prisma.FieldRef<"Creator", 'Role'>
   readonly status: Prisma.FieldRef<"Creator", 'Status'>
   readonly create_at: Prisma.FieldRef<"Creator", 'DateTime'>
   readonly update_at: Prisma.FieldRef<"Creator", 'DateTime'>
-  readonly center_id: Prisma.FieldRef<"Creator", 'Int'>
 }
     
 

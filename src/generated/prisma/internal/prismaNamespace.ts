@@ -1368,14 +1368,16 @@ export type CentersScalarFieldEnum = (typeof CentersScalarFieldEnum)[keyof typeo
 
 export const CreatorScalarFieldEnum = {
   id: 'id',
-  name: 'name',
+  fullname: 'fullname',
   phone: 'phone',
   photo: 'photo',
+  login: 'login',
   password: 'password',
+  center_id: 'center_id',
+  role: 'role',
   status: 'status',
   create_at: 'create_at',
-  update_at: 'update_at',
-  center_id: 'center_id'
+  update_at: 'update_at'
 } as const
 
 export type CreatorScalarFieldEnum = (typeof CreatorScalarFieldEnum)[keyof typeof CreatorScalarFieldEnum]
@@ -1400,6 +1402,7 @@ export const SuperadminScalarFieldEnum = {
   password: 'password',
   phone: 'phone',
   email: 'email',
+  login: 'login',
   date_birth: 'date_birth',
   role: 'role',
   status: 'status',
@@ -1417,6 +1420,8 @@ export const StaffScalarFieldEnum = {
   branch_id: 'branch_id',
   photo: 'photo',
   email: 'email',
+  login: 'login',
+  password: 'password',
   date_birth: 'date_birth',
   phone: 'phone',
   status: 'status',
@@ -1463,6 +1468,7 @@ export const TeachersScalarFieldEnum = {
   fullname: 'fullname',
   date_birth: 'date_birth',
   photo: 'photo',
+  login: 'login',
   password: 'password',
   create_at: 'create_at',
   update_at: 'update_at',
@@ -1509,6 +1515,7 @@ export const StudentScalarFieldEnum = {
   email: 'email',
   fullname: 'fullname',
   date_birth: 'date_birth',
+  login: 'login',
   gender: 'gender',
   photo: 'photo',
   password: 'password',

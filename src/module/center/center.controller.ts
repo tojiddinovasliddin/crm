@@ -1,69 +1,42 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query, ParseIntPipe, ParseEnumPipe } from '@nestjs/common';
 import { CenterService } from './center.service.js';
 import { CreateCenterDto } from './dto/create-center.dto.js';
 import { UpdateCenterDto } from './dto/update-center.dto.js';
-import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
-import { AuthGuard } from '../../common/guard/auth.guard.js';
-import { RoleGuard } from '../../common/guard/role.guard.js';
-import { Role } from '../../generated/prisma/enums.js';
-import { Roles } from '../../common/decorator/role.decorator.js';
+import { Status } from '../../generated/prisma/enums.js';
 
 
 @Controller('center')
-@ApiBearerAuth()
 export class CenterController {
   constructor(private readonly centerService: CenterService) { }
 
-  @ApiOperation({
-    summary: `${Role.SUPERADMIN}, ${Role.ADMIN}`
-  })
-  @UseGuards(AuthGuard, RoleGuard)
-  @Roles(Role.SUPERADMIN, Role.ADMIN)
   @Post()
   create(@Body() createCenterDto: CreateCenterDto) {
     return this.centerService.create(createCenterDto);
   }
 
-  @ApiOperation({
-    summary: `${Role.SUPERADMIN}, ${Role.ADMIN}`
-  })
-  @UseGuards(AuthGuard, RoleGuard)
-  @Roles(Role.SUPERADMIN, Role.ADMIN)
   @Get()
   findAll() {
     return this.centerService.findAll();
   }
 
-  @ApiOperation({
-    summary: `${Role.SUPERADMIN}, ${Role.ADMIN}`
-  })
-  @UseGuards(AuthGuard, RoleGuard)
-  @Roles(Role.SUPERADMIN, Role.ADMIN)
+  // @Get(':id')
+  // findOne(@Param('id', ParseIntPipe) id: number) {
+  //   return this.centerService.findOne(+id);
+  // }
 
-  @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.centerService.findOne(+id);
+  @Get('by/status')
+  finddByStatus(@Query('status',new ParseEnumPipe(Status)) status: Status) {
+    console.log(status)
+    return this.centerService.findByStatus(status)
   }
 
-  @ApiOperation({
-    summary: `${Role.SUPERADMIN}, ${Role.ADMIN}`
-  })
-  @UseGuards(AuthGuard, RoleGuard)
-  @Roles(Role.SUPERADMIN, Role.ADMIN)
-
   @Patch(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() updateCenterDto: UpdateCenterDto) {
+  update(@Param('id') id: string, @Body() updateCenterDto: UpdateCenterDto) {
     return this.centerService.update(+id, updateCenterDto);
   }
 
-  @ApiOperation({
-    summary: `${Role.SUPERADMIN}, ${Role.ADMIN}`
-  })
-  @UseGuards(AuthGuard, RoleGuard)
-  @Roles(Role.SUPERADMIN, Role.ADMIN)
-
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
+  remove(@Param('id') id: string) {
     return this.centerService.remove(+id);
   }
 }

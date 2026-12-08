@@ -43,6 +43,7 @@ export type StudentMinAggregateOutputType = {
   email: string | null
   fullname: string | null
   date_birth: Date | null
+  login: string | null
   gender: $Enums.Gender | null
   photo: string | null
   password: string | null
@@ -58,6 +59,7 @@ export type StudentMaxAggregateOutputType = {
   email: string | null
   fullname: string | null
   date_birth: Date | null
+  login: string | null
   gender: $Enums.Gender | null
   photo: string | null
   password: string | null
@@ -73,6 +75,7 @@ export type StudentCountAggregateOutputType = {
   email: number
   fullname: number
   date_birth: number
+  login: number
   gender: number
   photo: number
   password: number
@@ -100,6 +103,7 @@ export type StudentMinAggregateInputType = {
   email?: true
   fullname?: true
   date_birth?: true
+  login?: true
   gender?: true
   photo?: true
   password?: true
@@ -115,6 +119,7 @@ export type StudentMaxAggregateInputType = {
   email?: true
   fullname?: true
   date_birth?: true
+  login?: true
   gender?: true
   photo?: true
   password?: true
@@ -130,6 +135,7 @@ export type StudentCountAggregateInputType = {
   email?: true
   fullname?: true
   date_birth?: true
+  login?: true
   gender?: true
   photo?: true
   password?: true
@@ -232,6 +238,7 @@ export type StudentGroupByOutputType = {
   email: string
   fullname: string
   date_birth: Date
+  login: string | null
   gender: $Enums.Gender
   photo: string
   password: string
@@ -270,6 +277,7 @@ export type StudentWhereInput = {
   email?: Prisma.StringFilter<"Student"> | string
   fullname?: Prisma.StringFilter<"Student"> | string
   date_birth?: Prisma.DateTimeFilter<"Student"> | Date | string
+  login?: Prisma.StringNullableFilter<"Student"> | string | null
   gender?: Prisma.EnumGenderFilter<"Student"> | $Enums.Gender
   photo?: Prisma.StringFilter<"Student"> | string
   password?: Prisma.StringFilter<"Student"> | string
@@ -287,6 +295,7 @@ export type StudentOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -299,6 +308,7 @@ export type StudentOrderByWithRelationInput = {
 
 export type StudentWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  login?: string
   branch_id_email_phone?: Prisma.StudentBranch_idEmailPhoneCompoundUniqueInput
   AND?: Prisma.StudentWhereInput | Prisma.StudentWhereInput[]
   OR?: Prisma.StudentWhereInput[]
@@ -316,7 +326,7 @@ export type StudentWhereUniqueInput = Prisma.AtLeast<{
   update_at?: Prisma.DateTimeFilter<"Student"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchesScalarRelationFilter, Prisma.BranchesWhereInput>
   studentGroups?: Prisma.StudentGroupListRelationFilter
-}, "id" | "branch_id_email_phone">
+}, "id" | "login" | "branch_id_email_phone">
 
 export type StudentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -325,6 +335,7 @@ export type StudentOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -348,6 +359,7 @@ export type StudentScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"Student"> | string
   fullname?: Prisma.StringWithAggregatesFilter<"Student"> | string
   date_birth?: Prisma.DateTimeWithAggregatesFilter<"Student"> | Date | string
+  login?: Prisma.StringNullableWithAggregatesFilter<"Student"> | string | null
   gender?: Prisma.EnumGenderWithAggregatesFilter<"Student"> | $Enums.Gender
   photo?: Prisma.StringWithAggregatesFilter<"Student"> | string
   password?: Prisma.StringWithAggregatesFilter<"Student"> | string
@@ -361,6 +373,7 @@ export type StudentCreateInput = {
   email: string
   fullname: string
   date_birth: Date | string
+  login?: string | null
   gender: $Enums.Gender
   photo: string
   password: string
@@ -378,6 +391,7 @@ export type StudentUncheckedCreateInput = {
   email: string
   fullname: string
   date_birth: Date | string
+  login?: string | null
   gender: $Enums.Gender
   photo: string
   password: string
@@ -392,6 +406,7 @@ export type StudentUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -409,6 +424,7 @@ export type StudentUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -425,6 +441,7 @@ export type StudentCreateManyInput = {
   email: string
   fullname: string
   date_birth: Date | string
+  login?: string | null
   gender: $Enums.Gender
   photo: string
   password: string
@@ -438,6 +455,7 @@ export type StudentUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -453,6 +471,7 @@ export type StudentUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -484,6 +503,7 @@ export type StudentCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -504,6 +524,7 @@ export type StudentMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -519,6 +540,7 @@ export type StudentMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -602,6 +624,7 @@ export type StudentCreateWithoutBranchInput = {
   email: string
   fullname: string
   date_birth: Date | string
+  login?: string | null
   gender: $Enums.Gender
   photo: string
   password: string
@@ -617,6 +640,7 @@ export type StudentUncheckedCreateWithoutBranchInput = {
   email: string
   fullname: string
   date_birth: Date | string
+  login?: string | null
   gender: $Enums.Gender
   photo: string
   password: string
@@ -662,6 +686,7 @@ export type StudentScalarWhereInput = {
   email?: Prisma.StringFilter<"Student"> | string
   fullname?: Prisma.StringFilter<"Student"> | string
   date_birth?: Prisma.DateTimeFilter<"Student"> | Date | string
+  login?: Prisma.StringNullableFilter<"Student"> | string | null
   gender?: Prisma.EnumGenderFilter<"Student"> | $Enums.Gender
   photo?: Prisma.StringFilter<"Student"> | string
   password?: Prisma.StringFilter<"Student"> | string
@@ -675,6 +700,7 @@ export type StudentCreateWithoutStudentGroupsInput = {
   email: string
   fullname: string
   date_birth: Date | string
+  login?: string | null
   gender: $Enums.Gender
   photo: string
   password: string
@@ -691,6 +717,7 @@ export type StudentUncheckedCreateWithoutStudentGroupsInput = {
   email: string
   fullname: string
   date_birth: Date | string
+  login?: string | null
   gender: $Enums.Gender
   photo: string
   password: string
@@ -720,6 +747,7 @@ export type StudentUpdateWithoutStudentGroupsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -736,6 +764,7 @@ export type StudentUncheckedUpdateWithoutStudentGroupsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -750,6 +779,7 @@ export type StudentCreateManyBranchInput = {
   email: string
   fullname: string
   date_birth: Date | string
+  login?: string | null
   gender: $Enums.Gender
   photo: string
   password: string
@@ -763,6 +793,7 @@ export type StudentUpdateWithoutBranchInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -778,6 +809,7 @@ export type StudentUncheckedUpdateWithoutBranchInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -793,6 +825,7 @@ export type StudentUncheckedUpdateManyWithoutBranchInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -839,6 +872,7 @@ export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   email?: boolean
   fullname?: boolean
   date_birth?: boolean
+  login?: boolean
   gender?: boolean
   photo?: boolean
   password?: boolean
@@ -857,6 +891,7 @@ export type StudentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   email?: boolean
   fullname?: boolean
   date_birth?: boolean
+  login?: boolean
   gender?: boolean
   photo?: boolean
   password?: boolean
@@ -873,6 +908,7 @@ export type StudentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   email?: boolean
   fullname?: boolean
   date_birth?: boolean
+  login?: boolean
   gender?: boolean
   photo?: boolean
   password?: boolean
@@ -889,6 +925,7 @@ export type StudentSelectScalar = {
   email?: boolean
   fullname?: boolean
   date_birth?: boolean
+  login?: boolean
   gender?: boolean
   photo?: boolean
   password?: boolean
@@ -897,7 +934,7 @@ export type StudentSelectScalar = {
   update_at?: boolean
 }
 
-export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "phone" | "branch_id" | "email" | "fullname" | "date_birth" | "gender" | "photo" | "password" | "status" | "create_at" | "update_at", ExtArgs["result"]["student"]>
+export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "phone" | "branch_id" | "email" | "fullname" | "date_birth" | "login" | "gender" | "photo" | "password" | "status" | "create_at" | "update_at", ExtArgs["result"]["student"]>
 export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchesDefaultArgs<ExtArgs>
   studentGroups?: boolean | Prisma.Student$studentGroupsArgs<ExtArgs>
@@ -923,6 +960,7 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     email: string
     fullname: string
     date_birth: Date
+    login: string | null
     gender: $Enums.Gender
     photo: string
     password: string
@@ -1360,6 +1398,7 @@ export interface StudentFieldRefs {
   readonly email: Prisma.FieldRef<"Student", 'String'>
   readonly fullname: Prisma.FieldRef<"Student", 'String'>
   readonly date_birth: Prisma.FieldRef<"Student", 'DateTime'>
+  readonly login: Prisma.FieldRef<"Student", 'String'>
   readonly gender: Prisma.FieldRef<"Student", 'Gender'>
   readonly photo: Prisma.FieldRef<"Student", 'String'>
   readonly password: Prisma.FieldRef<"Student", 'String'>

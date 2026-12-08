@@ -43,6 +43,8 @@ export type StaffMinAggregateOutputType = {
   branch_id: number | null
   photo: string | null
   email: string | null
+  login: string | null
+  password: string | null
   date_birth: Date | null
   phone: string | null
   status: $Enums.Status | null
@@ -57,6 +59,8 @@ export type StaffMaxAggregateOutputType = {
   branch_id: number | null
   photo: string | null
   email: string | null
+  login: string | null
+  password: string | null
   date_birth: Date | null
   phone: string | null
   status: $Enums.Status | null
@@ -71,6 +75,8 @@ export type StaffCountAggregateOutputType = {
   branch_id: number
   photo: number
   email: number
+  login: number
+  password: number
   date_birth: number
   phone: number
   status: number
@@ -97,6 +103,8 @@ export type StaffMinAggregateInputType = {
   branch_id?: true
   photo?: true
   email?: true
+  login?: true
+  password?: true
   date_birth?: true
   phone?: true
   status?: true
@@ -111,6 +119,8 @@ export type StaffMaxAggregateInputType = {
   branch_id?: true
   photo?: true
   email?: true
+  login?: true
+  password?: true
   date_birth?: true
   phone?: true
   status?: true
@@ -125,6 +135,8 @@ export type StaffCountAggregateInputType = {
   branch_id?: true
   photo?: true
   email?: true
+  login?: true
+  password?: true
   date_birth?: true
   phone?: true
   status?: true
@@ -224,8 +236,10 @@ export type StaffGroupByOutputType = {
   fullname: string
   role: $Enums.Role
   branch_id: number
-  photo: string
+  photo: string | null
   email: string
+  login: string | null
+  password: string
   date_birth: Date
   phone: string
   status: $Enums.Status
@@ -261,8 +275,10 @@ export type StaffWhereInput = {
   fullname?: Prisma.StringFilter<"Staff"> | string
   role?: Prisma.EnumRoleFilter<"Staff"> | $Enums.Role
   branch_id?: Prisma.IntFilter<"Staff"> | number
-  photo?: Prisma.StringFilter<"Staff"> | string
+  photo?: Prisma.StringNullableFilter<"Staff"> | string | null
   email?: Prisma.StringFilter<"Staff"> | string
+  login?: Prisma.StringNullableFilter<"Staff"> | string | null
+  password?: Prisma.StringFilter<"Staff"> | string
   date_birth?: Prisma.DateTimeFilter<"Staff"> | Date | string
   phone?: Prisma.StringFilter<"Staff"> | string
   status?: Prisma.EnumStatusFilter<"Staff"> | $Enums.Status
@@ -276,8 +292,10 @@ export type StaffOrderByWithRelationInput = {
   fullname?: Prisma.SortOrder
   role?: Prisma.SortOrder
   branch_id?: Prisma.SortOrder
-  photo?: Prisma.SortOrder
+  photo?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
+  password?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -288,6 +306,7 @@ export type StaffOrderByWithRelationInput = {
 
 export type StaffWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  login?: string
   branch_id_phone_email?: Prisma.StaffBranch_idPhoneEmailCompoundUniqueInput
   AND?: Prisma.StaffWhereInput | Prisma.StaffWhereInput[]
   OR?: Prisma.StaffWhereInput[]
@@ -295,23 +314,26 @@ export type StaffWhereUniqueInput = Prisma.AtLeast<{
   fullname?: Prisma.StringFilter<"Staff"> | string
   role?: Prisma.EnumRoleFilter<"Staff"> | $Enums.Role
   branch_id?: Prisma.IntFilter<"Staff"> | number
-  photo?: Prisma.StringFilter<"Staff"> | string
+  photo?: Prisma.StringNullableFilter<"Staff"> | string | null
   email?: Prisma.StringFilter<"Staff"> | string
+  password?: Prisma.StringFilter<"Staff"> | string
   date_birth?: Prisma.DateTimeFilter<"Staff"> | Date | string
   phone?: Prisma.StringFilter<"Staff"> | string
   status?: Prisma.EnumStatusFilter<"Staff"> | $Enums.Status
   create_at?: Prisma.DateTimeFilter<"Staff"> | Date | string
   update_at?: Prisma.DateTimeFilter<"Staff"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchesScalarRelationFilter, Prisma.BranchesWhereInput>
-}, "id" | "branch_id_phone_email">
+}, "id" | "login" | "branch_id_phone_email">
 
 export type StaffOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   role?: Prisma.SortOrder
   branch_id?: Prisma.SortOrder
-  photo?: Prisma.SortOrder
+  photo?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
+  password?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -332,8 +354,10 @@ export type StaffScalarWhereWithAggregatesInput = {
   fullname?: Prisma.StringWithAggregatesFilter<"Staff"> | string
   role?: Prisma.EnumRoleWithAggregatesFilter<"Staff"> | $Enums.Role
   branch_id?: Prisma.IntWithAggregatesFilter<"Staff"> | number
-  photo?: Prisma.StringWithAggregatesFilter<"Staff"> | string
+  photo?: Prisma.StringNullableWithAggregatesFilter<"Staff"> | string | null
   email?: Prisma.StringWithAggregatesFilter<"Staff"> | string
+  login?: Prisma.StringNullableWithAggregatesFilter<"Staff"> | string | null
+  password?: Prisma.StringWithAggregatesFilter<"Staff"> | string
   date_birth?: Prisma.DateTimeWithAggregatesFilter<"Staff"> | Date | string
   phone?: Prisma.StringWithAggregatesFilter<"Staff"> | string
   status?: Prisma.EnumStatusWithAggregatesFilter<"Staff"> | $Enums.Status
@@ -344,11 +368,13 @@ export type StaffScalarWhereWithAggregatesInput = {
 export type StaffCreateInput = {
   fullname: string
   role: $Enums.Role
-  photo: string
+  photo?: string | null
   email: string
+  login?: string | null
+  password: string
   date_birth: Date | string
   phone: string
-  status: $Enums.Status
+  status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
   branch: Prisma.BranchesCreateNestedOneWithoutStaffsInput
@@ -359,11 +385,13 @@ export type StaffUncheckedCreateInput = {
   fullname: string
   role: $Enums.Role
   branch_id: number
-  photo: string
+  photo?: string | null
   email: string
+  login?: string | null
+  password: string
   date_birth: Date | string
   phone: string
-  status: $Enums.Status
+  status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
 }
@@ -371,8 +399,10 @@ export type StaffUncheckedCreateInput = {
 export type StaffUpdateInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  photo?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -386,8 +416,10 @@ export type StaffUncheckedUpdateInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   branch_id?: Prisma.IntFieldUpdateOperationsInput | number
-  photo?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -400,11 +432,13 @@ export type StaffCreateManyInput = {
   fullname: string
   role: $Enums.Role
   branch_id: number
-  photo: string
+  photo?: string | null
   email: string
+  login?: string | null
+  password: string
   date_birth: Date | string
   phone: string
-  status: $Enums.Status
+  status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
 }
@@ -412,8 +446,10 @@ export type StaffCreateManyInput = {
 export type StaffUpdateManyMutationInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  photo?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -426,8 +462,10 @@ export type StaffUncheckedUpdateManyInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   branch_id?: Prisma.IntFieldUpdateOperationsInput | number
-  photo?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -458,6 +496,8 @@ export type StaffCountOrderByAggregateInput = {
   branch_id?: Prisma.SortOrder
   photo?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -477,6 +517,8 @@ export type StaffMaxOrderByAggregateInput = {
   branch_id?: Prisma.SortOrder
   photo?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -491,6 +533,8 @@ export type StaffMinOrderByAggregateInput = {
   branch_id?: Prisma.SortOrder
   photo?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -548,11 +592,13 @@ export type StaffUncheckedUpdateManyWithoutBranchNestedInput = {
 export type StaffCreateWithoutBranchInput = {
   fullname: string
   role: $Enums.Role
-  photo: string
+  photo?: string | null
   email: string
+  login?: string | null
+  password: string
   date_birth: Date | string
   phone: string
-  status: $Enums.Status
+  status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
 }
@@ -561,11 +607,13 @@ export type StaffUncheckedCreateWithoutBranchInput = {
   id?: number
   fullname: string
   role: $Enums.Role
-  photo: string
+  photo?: string | null
   email: string
+  login?: string | null
+  password: string
   date_birth: Date | string
   phone: string
-  status: $Enums.Status
+  status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
 }
@@ -604,8 +652,10 @@ export type StaffScalarWhereInput = {
   fullname?: Prisma.StringFilter<"Staff"> | string
   role?: Prisma.EnumRoleFilter<"Staff"> | $Enums.Role
   branch_id?: Prisma.IntFilter<"Staff"> | number
-  photo?: Prisma.StringFilter<"Staff"> | string
+  photo?: Prisma.StringNullableFilter<"Staff"> | string | null
   email?: Prisma.StringFilter<"Staff"> | string
+  login?: Prisma.StringNullableFilter<"Staff"> | string | null
+  password?: Prisma.StringFilter<"Staff"> | string
   date_birth?: Prisma.DateTimeFilter<"Staff"> | Date | string
   phone?: Prisma.StringFilter<"Staff"> | string
   status?: Prisma.EnumStatusFilter<"Staff"> | $Enums.Status
@@ -617,11 +667,13 @@ export type StaffCreateManyBranchInput = {
   id?: number
   fullname: string
   role: $Enums.Role
-  photo: string
+  photo?: string | null
   email: string
+  login?: string | null
+  password: string
   date_birth: Date | string
   phone: string
-  status: $Enums.Status
+  status?: $Enums.Status
   create_at?: Date | string
   update_at?: Date | string
 }
@@ -629,8 +681,10 @@ export type StaffCreateManyBranchInput = {
 export type StaffUpdateWithoutBranchInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  photo?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -642,8 +696,10 @@ export type StaffUncheckedUpdateWithoutBranchInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  photo?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -655,8 +711,10 @@ export type StaffUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  photo?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -673,6 +731,8 @@ export type StaffSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   branch_id?: boolean
   photo?: boolean
   email?: boolean
+  login?: boolean
+  password?: boolean
   date_birth?: boolean
   phone?: boolean
   status?: boolean
@@ -688,6 +748,8 @@ export type StaffSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   branch_id?: boolean
   photo?: boolean
   email?: boolean
+  login?: boolean
+  password?: boolean
   date_birth?: boolean
   phone?: boolean
   status?: boolean
@@ -703,6 +765,8 @@ export type StaffSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   branch_id?: boolean
   photo?: boolean
   email?: boolean
+  login?: boolean
+  password?: boolean
   date_birth?: boolean
   phone?: boolean
   status?: boolean
@@ -718,6 +782,8 @@ export type StaffSelectScalar = {
   branch_id?: boolean
   photo?: boolean
   email?: boolean
+  login?: boolean
+  password?: boolean
   date_birth?: boolean
   phone?: boolean
   status?: boolean
@@ -725,7 +791,7 @@ export type StaffSelectScalar = {
   update_at?: boolean
 }
 
-export type StaffOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullname" | "role" | "branch_id" | "photo" | "email" | "date_birth" | "phone" | "status" | "create_at" | "update_at", ExtArgs["result"]["staff"]>
+export type StaffOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullname" | "role" | "branch_id" | "photo" | "email" | "login" | "password" | "date_birth" | "phone" | "status" | "create_at" | "update_at", ExtArgs["result"]["staff"]>
 export type StaffInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchesDefaultArgs<ExtArgs>
 }
@@ -746,8 +812,10 @@ export type $StaffPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     fullname: string
     role: $Enums.Role
     branch_id: number
-    photo: string
+    photo: string | null
     email: string
+    login: string | null
+    password: string
     date_birth: Date
     phone: string
     status: $Enums.Status
@@ -1183,6 +1251,8 @@ export interface StaffFieldRefs {
   readonly branch_id: Prisma.FieldRef<"Staff", 'Int'>
   readonly photo: Prisma.FieldRef<"Staff", 'String'>
   readonly email: Prisma.FieldRef<"Staff", 'String'>
+  readonly login: Prisma.FieldRef<"Staff", 'String'>
+  readonly password: Prisma.FieldRef<"Staff", 'String'>
   readonly date_birth: Prisma.FieldRef<"Staff", 'DateTime'>
   readonly phone: Prisma.FieldRef<"Staff", 'String'>
   readonly status: Prisma.FieldRef<"Staff", 'Status'>

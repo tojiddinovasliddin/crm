@@ -40,6 +40,7 @@ export type SuperadminMinAggregateOutputType = {
   password: string | null
   phone: string | null
   email: string | null
+  login: string | null
   date_birth: Date | null
   role: $Enums.Role | null
   status: $Enums.Status | null
@@ -53,6 +54,7 @@ export type SuperadminMaxAggregateOutputType = {
   password: string | null
   phone: string | null
   email: string | null
+  login: string | null
   date_birth: Date | null
   role: $Enums.Role | null
   status: $Enums.Status | null
@@ -66,6 +68,7 @@ export type SuperadminCountAggregateOutputType = {
   password: number
   phone: number
   email: number
+  login: number
   date_birth: number
   role: number
   status: number
@@ -89,6 +92,7 @@ export type SuperadminMinAggregateInputType = {
   password?: true
   phone?: true
   email?: true
+  login?: true
   date_birth?: true
   role?: true
   status?: true
@@ -102,6 +106,7 @@ export type SuperadminMaxAggregateInputType = {
   password?: true
   phone?: true
   email?: true
+  login?: true
   date_birth?: true
   role?: true
   status?: true
@@ -115,6 +120,7 @@ export type SuperadminCountAggregateInputType = {
   password?: true
   phone?: true
   email?: true
+  login?: true
   date_birth?: true
   role?: true
   status?: true
@@ -215,6 +221,7 @@ export type SuperadminGroupByOutputType = {
   password: string
   phone: string
   email: string
+  login: string | null
   date_birth: Date
   role: $Enums.Role
   status: $Enums.Status
@@ -251,6 +258,7 @@ export type SuperadminWhereInput = {
   password?: Prisma.StringFilter<"Superadmin"> | string
   phone?: Prisma.StringFilter<"Superadmin"> | string
   email?: Prisma.StringFilter<"Superadmin"> | string
+  login?: Prisma.StringNullableFilter<"Superadmin"> | string | null
   date_birth?: Prisma.DateTimeFilter<"Superadmin"> | Date | string
   role?: Prisma.EnumRoleFilter<"Superadmin"> | $Enums.Role
   status?: Prisma.EnumStatusFilter<"Superadmin"> | $Enums.Status
@@ -264,6 +272,7 @@ export type SuperadminOrderByWithRelationInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -273,6 +282,7 @@ export type SuperadminOrderByWithRelationInput = {
 
 export type SuperadminWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  login?: string
   AND?: Prisma.SuperadminWhereInput | Prisma.SuperadminWhereInput[]
   OR?: Prisma.SuperadminWhereInput[]
   NOT?: Prisma.SuperadminWhereInput | Prisma.SuperadminWhereInput[]
@@ -285,7 +295,7 @@ export type SuperadminWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumStatusFilter<"Superadmin"> | $Enums.Status
   create_at?: Prisma.DateTimeFilter<"Superadmin"> | Date | string
   update_at?: Prisma.DateTimeFilter<"Superadmin"> | Date | string
-}, "id">
+}, "id" | "login">
 
 export type SuperadminOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -293,6 +303,7 @@ export type SuperadminOrderByWithAggregationInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -314,6 +325,7 @@ export type SuperadminScalarWhereWithAggregatesInput = {
   password?: Prisma.StringWithAggregatesFilter<"Superadmin"> | string
   phone?: Prisma.StringWithAggregatesFilter<"Superadmin"> | string
   email?: Prisma.StringWithAggregatesFilter<"Superadmin"> | string
+  login?: Prisma.StringNullableWithAggregatesFilter<"Superadmin"> | string | null
   date_birth?: Prisma.DateTimeWithAggregatesFilter<"Superadmin"> | Date | string
   role?: Prisma.EnumRoleWithAggregatesFilter<"Superadmin"> | $Enums.Role
   status?: Prisma.EnumStatusWithAggregatesFilter<"Superadmin"> | $Enums.Status
@@ -326,6 +338,7 @@ export type SuperadminCreateInput = {
   password: string
   phone: string
   email: string
+  login?: string | null
   date_birth: Date | string
   role: $Enums.Role
   status?: $Enums.Status
@@ -339,6 +352,7 @@ export type SuperadminUncheckedCreateInput = {
   password: string
   phone: string
   email: string
+  login?: string | null
   date_birth: Date | string
   role: $Enums.Role
   status?: $Enums.Status
@@ -351,6 +365,7 @@ export type SuperadminUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -364,6 +379,7 @@ export type SuperadminUncheckedUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -377,6 +393,7 @@ export type SuperadminCreateManyInput = {
   password: string
   phone: string
   email: string
+  login?: string | null
   date_birth: Date | string
   role: $Enums.Role
   status?: $Enums.Status
@@ -389,6 +406,7 @@ export type SuperadminUpdateManyMutationInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -402,6 +420,7 @@ export type SuperadminUncheckedUpdateManyInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -415,6 +434,7 @@ export type SuperadminCountOrderByAggregateInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -432,6 +452,7 @@ export type SuperadminMaxOrderByAggregateInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -445,6 +466,7 @@ export type SuperadminMinOrderByAggregateInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -456,10 +478,6 @@ export type SuperadminSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
-export type EnumRoleFieldUpdateOperationsInput = {
-  set?: $Enums.Role
-}
-
 
 
 export type SuperadminSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -468,6 +486,7 @@ export type SuperadminSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   password?: boolean
   phone?: boolean
   email?: boolean
+  login?: boolean
   date_birth?: boolean
   role?: boolean
   status?: boolean
@@ -481,6 +500,7 @@ export type SuperadminSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   password?: boolean
   phone?: boolean
   email?: boolean
+  login?: boolean
   date_birth?: boolean
   role?: boolean
   status?: boolean
@@ -494,6 +514,7 @@ export type SuperadminSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   password?: boolean
   phone?: boolean
   email?: boolean
+  login?: boolean
   date_birth?: boolean
   role?: boolean
   status?: boolean
@@ -507,6 +528,7 @@ export type SuperadminSelectScalar = {
   password?: boolean
   phone?: boolean
   email?: boolean
+  login?: boolean
   date_birth?: boolean
   role?: boolean
   status?: boolean
@@ -514,7 +536,7 @@ export type SuperadminSelectScalar = {
   update_at?: boolean
 }
 
-export type SuperadminOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullname" | "password" | "phone" | "email" | "date_birth" | "role" | "status" | "create_at" | "update_at", ExtArgs["result"]["superadmin"]>
+export type SuperadminOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullname" | "password" | "phone" | "email" | "login" | "date_birth" | "role" | "status" | "create_at" | "update_at", ExtArgs["result"]["superadmin"]>
 
 export type $SuperadminPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Superadmin"
@@ -525,6 +547,7 @@ export type $SuperadminPayload<ExtArgs extends runtime.Types.Extensions.Internal
     password: string
     phone: string
     email: string
+    login: string | null
     date_birth: Date
     role: $Enums.Role
     status: $Enums.Status
@@ -958,6 +981,7 @@ export interface SuperadminFieldRefs {
   readonly password: Prisma.FieldRef<"Superadmin", 'String'>
   readonly phone: Prisma.FieldRef<"Superadmin", 'String'>
   readonly email: Prisma.FieldRef<"Superadmin", 'String'>
+  readonly login: Prisma.FieldRef<"Superadmin", 'String'>
   readonly date_birth: Prisma.FieldRef<"Superadmin", 'DateTime'>
   readonly role: Prisma.FieldRef<"Superadmin", 'Role'>
   readonly status: Prisma.FieldRef<"Superadmin", 'Status'>

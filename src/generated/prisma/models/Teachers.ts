@@ -44,6 +44,7 @@ export type TeachersMinAggregateOutputType = {
   fullname: string | null
   date_birth: Date | null
   photo: string | null
+  login: string | null
   password: string | null
   create_at: Date | null
   update_at: Date | null
@@ -59,6 +60,7 @@ export type TeachersMaxAggregateOutputType = {
   fullname: string | null
   date_birth: Date | null
   photo: string | null
+  login: string | null
   password: string | null
   create_at: Date | null
   update_at: Date | null
@@ -74,6 +76,7 @@ export type TeachersCountAggregateOutputType = {
   fullname: number
   date_birth: number
   photo: number
+  login: number
   password: number
   create_at: number
   update_at: number
@@ -101,6 +104,7 @@ export type TeachersMinAggregateInputType = {
   fullname?: true
   date_birth?: true
   photo?: true
+  login?: true
   password?: true
   create_at?: true
   update_at?: true
@@ -116,6 +120,7 @@ export type TeachersMaxAggregateInputType = {
   fullname?: true
   date_birth?: true
   photo?: true
+  login?: true
   password?: true
   create_at?: true
   update_at?: true
@@ -131,6 +136,7 @@ export type TeachersCountAggregateInputType = {
   fullname?: true
   date_birth?: true
   photo?: true
+  login?: true
   password?: true
   create_at?: true
   update_at?: true
@@ -233,6 +239,7 @@ export type TeachersGroupByOutputType = {
   fullname: string
   date_birth: Date
   photo: string | null
+  login: string | null
   password: string
   create_at: Date
   update_at: Date
@@ -271,6 +278,7 @@ export type TeachersWhereInput = {
   fullname?: Prisma.StringFilter<"Teachers"> | string
   date_birth?: Prisma.DateTimeFilter<"Teachers"> | Date | string
   photo?: Prisma.StringNullableFilter<"Teachers"> | string | null
+  login?: Prisma.StringNullableFilter<"Teachers"> | string | null
   password?: Prisma.StringFilter<"Teachers"> | string
   create_at?: Prisma.DateTimeFilter<"Teachers"> | Date | string
   update_at?: Prisma.DateTimeFilter<"Teachers"> | Date | string
@@ -288,6 +296,7 @@ export type TeachersOrderByWithRelationInput = {
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   photo?: Prisma.SortOrderInput | Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
@@ -299,6 +308,7 @@ export type TeachersOrderByWithRelationInput = {
 
 export type TeachersWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  login?: string
   branch_id_phone?: Prisma.TeachersBranch_idPhoneCompoundUniqueInput
   AND?: Prisma.TeachersWhereInput | Prisma.TeachersWhereInput[]
   OR?: Prisma.TeachersWhereInput[]
@@ -316,7 +326,7 @@ export type TeachersWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumRoleFilter<"Teachers"> | $Enums.Role
   branch?: Prisma.XOR<Prisma.BranchesScalarRelationFilter, Prisma.BranchesWhereInput>
   teacherGroups?: Prisma.TeacherGroupListRelationFilter
-}, "id" | "branch_id_phone">
+}, "id" | "login" | "branch_id_phone">
 
 export type TeachersOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -326,6 +336,7 @@ export type TeachersOrderByWithAggregationInput = {
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   photo?: Prisma.SortOrderInput | Prisma.SortOrder
+  login?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
@@ -349,6 +360,7 @@ export type TeachersScalarWhereWithAggregatesInput = {
   fullname?: Prisma.StringWithAggregatesFilter<"Teachers"> | string
   date_birth?: Prisma.DateTimeWithAggregatesFilter<"Teachers"> | Date | string
   photo?: Prisma.StringNullableWithAggregatesFilter<"Teachers"> | string | null
+  login?: Prisma.StringNullableWithAggregatesFilter<"Teachers"> | string | null
   password?: Prisma.StringWithAggregatesFilter<"Teachers"> | string
   create_at?: Prisma.DateTimeWithAggregatesFilter<"Teachers"> | Date | string
   update_at?: Prisma.DateTimeWithAggregatesFilter<"Teachers"> | Date | string
@@ -362,6 +374,7 @@ export type TeachersCreateInput = {
   fullname: string
   date_birth: Date | string
   photo?: string | null
+  login?: string | null
   password: string
   create_at?: Date | string
   update_at?: Date | string
@@ -379,6 +392,7 @@ export type TeachersUncheckedCreateInput = {
   fullname: string
   date_birth: Date | string
   photo?: string | null
+  login?: string | null
   password: string
   create_at?: Date | string
   update_at?: Date | string
@@ -393,6 +407,7 @@ export type TeachersUpdateInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -410,6 +425,7 @@ export type TeachersUncheckedUpdateInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -426,6 +442,7 @@ export type TeachersCreateManyInput = {
   fullname: string
   date_birth: Date | string
   photo?: string | null
+  login?: string | null
   password: string
   create_at?: Date | string
   update_at?: Date | string
@@ -439,6 +456,7 @@ export type TeachersUpdateManyMutationInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -454,6 +472,7 @@ export type TeachersUncheckedUpdateManyInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -484,6 +503,7 @@ export type TeachersCountOrderByAggregateInput = {
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   photo?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   password?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
@@ -504,6 +524,7 @@ export type TeachersMaxOrderByAggregateInput = {
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   photo?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   password?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
@@ -519,6 +540,7 @@ export type TeachersMinOrderByAggregateInput = {
   fullname?: Prisma.SortOrder
   date_birth?: Prisma.SortOrder
   photo?: Prisma.SortOrder
+  login?: Prisma.SortOrder
   password?: Prisma.SortOrder
   create_at?: Prisma.SortOrder
   update_at?: Prisma.SortOrder
@@ -598,6 +620,7 @@ export type TeachersCreateWithoutBranchInput = {
   fullname: string
   date_birth: Date | string
   photo?: string | null
+  login?: string | null
   password: string
   create_at?: Date | string
   update_at?: Date | string
@@ -613,6 +636,7 @@ export type TeachersUncheckedCreateWithoutBranchInput = {
   fullname: string
   date_birth: Date | string
   photo?: string | null
+  login?: string | null
   password: string
   create_at?: Date | string
   update_at?: Date | string
@@ -658,6 +682,7 @@ export type TeachersScalarWhereInput = {
   fullname?: Prisma.StringFilter<"Teachers"> | string
   date_birth?: Prisma.DateTimeFilter<"Teachers"> | Date | string
   photo?: Prisma.StringNullableFilter<"Teachers"> | string | null
+  login?: Prisma.StringNullableFilter<"Teachers"> | string | null
   password?: Prisma.StringFilter<"Teachers"> | string
   create_at?: Prisma.DateTimeFilter<"Teachers"> | Date | string
   update_at?: Prisma.DateTimeFilter<"Teachers"> | Date | string
@@ -671,6 +696,7 @@ export type TeachersCreateWithoutTeacherGroupsInput = {
   fullname: string
   date_birth: Date | string
   photo?: string | null
+  login?: string | null
   password: string
   create_at?: Date | string
   update_at?: Date | string
@@ -687,6 +713,7 @@ export type TeachersUncheckedCreateWithoutTeacherGroupsInput = {
   fullname: string
   date_birth: Date | string
   photo?: string | null
+  login?: string | null
   password: string
   create_at?: Date | string
   update_at?: Date | string
@@ -716,6 +743,7 @@ export type TeachersUpdateWithoutTeacherGroupsInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -732,6 +760,7 @@ export type TeachersUncheckedUpdateWithoutTeacherGroupsInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -746,6 +775,7 @@ export type TeachersCreateManyBranchInput = {
   fullname: string
   date_birth: Date | string
   photo?: string | null
+  login?: string | null
   password: string
   create_at?: Date | string
   update_at?: Date | string
@@ -759,6 +789,7 @@ export type TeachersUpdateWithoutBranchInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -774,6 +805,7 @@ export type TeachersUncheckedUpdateWithoutBranchInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -789,6 +821,7 @@ export type TeachersUncheckedUpdateManyWithoutBranchInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   date_birth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   update_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -835,6 +868,7 @@ export type TeachersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   fullname?: boolean
   date_birth?: boolean
   photo?: boolean
+  login?: boolean
   password?: boolean
   create_at?: boolean
   update_at?: boolean
@@ -853,6 +887,7 @@ export type TeachersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   fullname?: boolean
   date_birth?: boolean
   photo?: boolean
+  login?: boolean
   password?: boolean
   create_at?: boolean
   update_at?: boolean
@@ -869,6 +904,7 @@ export type TeachersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   fullname?: boolean
   date_birth?: boolean
   photo?: boolean
+  login?: boolean
   password?: boolean
   create_at?: boolean
   update_at?: boolean
@@ -885,6 +921,7 @@ export type TeachersSelectScalar = {
   fullname?: boolean
   date_birth?: boolean
   photo?: boolean
+  login?: boolean
   password?: boolean
   create_at?: boolean
   update_at?: boolean
@@ -892,7 +929,7 @@ export type TeachersSelectScalar = {
   role?: boolean
 }
 
-export type TeachersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "branch_id" | "phone" | "email" | "fullname" | "date_birth" | "photo" | "password" | "create_at" | "update_at" | "status" | "role", ExtArgs["result"]["teachers"]>
+export type TeachersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "branch_id" | "phone" | "email" | "fullname" | "date_birth" | "photo" | "login" | "password" | "create_at" | "update_at" | "status" | "role", ExtArgs["result"]["teachers"]>
 export type TeachersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchesDefaultArgs<ExtArgs>
   teacherGroups?: boolean | Prisma.Teachers$teacherGroupsArgs<ExtArgs>
@@ -919,6 +956,7 @@ export type $TeachersPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     fullname: string
     date_birth: Date
     photo: string | null
+    login: string | null
     password: string
     create_at: Date
     update_at: Date
@@ -1356,6 +1394,7 @@ export interface TeachersFieldRefs {
   readonly fullname: Prisma.FieldRef<"Teachers", 'String'>
   readonly date_birth: Prisma.FieldRef<"Teachers", 'DateTime'>
   readonly photo: Prisma.FieldRef<"Teachers", 'String'>
+  readonly login: Prisma.FieldRef<"Teachers", 'String'>
   readonly password: Prisma.FieldRef<"Teachers", 'String'>
   readonly create_at: Prisma.FieldRef<"Teachers", 'DateTime'>
   readonly update_at: Prisma.FieldRef<"Teachers", 'DateTime'>

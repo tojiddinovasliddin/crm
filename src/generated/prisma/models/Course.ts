@@ -352,7 +352,7 @@ export type CourseCreateInput = {
   decription: string
   create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   branch: Prisma.BranchesCreateNestedOneWithoutCoursesInput
   groups?: Prisma.GroupCreateNestedManyWithoutCourseInput
 }
@@ -367,7 +367,7 @@ export type CourseUncheckedCreateInput = {
   decription: string
   create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutCourseInput
 }
 
@@ -408,7 +408,7 @@ export type CourseCreateManyInput = {
   decription: string
   create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
 }
 
 export type CourseUpdateManyMutationInput = {
@@ -582,7 +582,7 @@ export type CourseCreateWithoutBranchInput = {
   decription: string
   create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   groups?: Prisma.GroupCreateNestedManyWithoutCourseInput
 }
 
@@ -595,7 +595,7 @@ export type CourseUncheckedCreateWithoutBranchInput = {
   decription: string
   create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutCourseInput
 }
 
@@ -649,7 +649,7 @@ export type CourseCreateWithoutGroupsInput = {
   decription: string
   create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   branch: Prisma.BranchesCreateNestedOneWithoutCoursesInput
 }
 
@@ -663,7 +663,7 @@ export type CourseUncheckedCreateWithoutGroupsInput = {
   decription: string
   create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
 }
 
 export type CourseCreateOrConnectWithoutGroupsInput = {
@@ -716,7 +716,7 @@ export type CourseCreateManyBranchInput = {
   decription: string
   create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
 }
 
 export type CourseUpdateWithoutBranchInput = {

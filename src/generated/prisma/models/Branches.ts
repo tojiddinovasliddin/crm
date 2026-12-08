@@ -264,12 +264,13 @@ export type BranchesOrderByWithRelationInput = {
 
 export type BranchesWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  center_id?: number
-  name?: string
   phone?: string
+  center_id_name?: Prisma.BranchesCenter_idNameCompoundUniqueInput
   AND?: Prisma.BranchesWhereInput | Prisma.BranchesWhereInput[]
   OR?: Prisma.BranchesWhereInput[]
   NOT?: Prisma.BranchesWhereInput | Prisma.BranchesWhereInput[]
+  center_id?: Prisma.IntFilter<"Branches"> | number
+  name?: Prisma.StringFilter<"Branches"> | string
   create_at?: Prisma.DateTimeFilter<"Branches"> | Date | string
   update_at?: Prisma.DateTimeFilter<"Branches"> | Date | string
   status?: Prisma.EnumStatusFilter<"Branches"> | $Enums.Status
@@ -280,7 +281,7 @@ export type BranchesWhereUniqueInput = Prisma.AtLeast<{
   groups?: Prisma.GroupListRelationFilter
   students?: Prisma.StudentListRelationFilter
   staffs?: Prisma.StaffListRelationFilter
-}, "id" | "center_id" | "name" | "phone">
+}, "id" | "phone" | "center_id_name">
 
 export type BranchesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -313,9 +314,9 @@ export type BranchesScalarWhereWithAggregatesInput = {
 export type BranchesCreateInput = {
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   center: Prisma.CentersCreateNestedOneWithoutBranchesInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseCreateNestedManyWithoutBranchInput
@@ -330,9 +331,9 @@ export type BranchesUncheckedCreateInput = {
   center_id: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutBranchInput
@@ -377,9 +378,9 @@ export type BranchesCreateManyInput = {
   center_id: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
 }
 
 export type BranchesUpdateManyMutationInput = {
@@ -408,6 +409,11 @@ export type BranchesListRelationFilter = {
 
 export type BranchesOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type BranchesCenter_idNameCompoundUniqueInput = {
+  center_id: number
+  name: string
 }
 
 export type BranchesCountOrderByAggregateInput = {
@@ -584,9 +590,9 @@ export type BranchesUpdateOneRequiredWithoutStudentsNestedInput = {
 export type BranchesCreateWithoutCenterInput = {
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersCreateNestedManyWithoutBranchInput
@@ -599,9 +605,9 @@ export type BranchesUncheckedCreateWithoutCenterInput = {
   id?: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutBranchInput
@@ -652,9 +658,9 @@ export type BranchesScalarWhereInput = {
 export type BranchesCreateWithoutStaffsInput = {
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   center: Prisma.CentersCreateNestedOneWithoutBranchesInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseCreateNestedManyWithoutBranchInput
@@ -668,9 +674,9 @@ export type BranchesUncheckedCreateWithoutStaffsInput = {
   center_id: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutBranchInput
@@ -726,9 +732,9 @@ export type BranchesUncheckedUpdateWithoutStaffsInput = {
 export type BranchesCreateWithoutRoomsInput = {
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   center: Prisma.CentersCreateNestedOneWithoutBranchesInput
   courses?: Prisma.CourseCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersCreateNestedManyWithoutBranchInput
@@ -742,9 +748,9 @@ export type BranchesUncheckedCreateWithoutRoomsInput = {
   center_id: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutBranchInput
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
@@ -800,9 +806,9 @@ export type BranchesUncheckedUpdateWithoutRoomsInput = {
 export type BranchesCreateWithoutCoursesInput = {
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   center: Prisma.CentersCreateNestedOneWithoutBranchesInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersCreateNestedManyWithoutBranchInput
@@ -816,9 +822,9 @@ export type BranchesUncheckedCreateWithoutCoursesInput = {
   center_id: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutBranchInput
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
@@ -874,9 +880,9 @@ export type BranchesUncheckedUpdateWithoutCoursesInput = {
 export type BranchesCreateWithoutTeachersInput = {
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   center: Prisma.CentersCreateNestedOneWithoutBranchesInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseCreateNestedManyWithoutBranchInput
@@ -890,9 +896,9 @@ export type BranchesUncheckedCreateWithoutTeachersInput = {
   center_id: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutBranchInput
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
@@ -948,9 +954,9 @@ export type BranchesUncheckedUpdateWithoutTeachersInput = {
 export type BranchesCreateWithoutGroupsInput = {
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   center: Prisma.CentersCreateNestedOneWithoutBranchesInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseCreateNestedManyWithoutBranchInput
@@ -964,9 +970,9 @@ export type BranchesUncheckedCreateWithoutGroupsInput = {
   center_id: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutBranchInput
@@ -1022,9 +1028,9 @@ export type BranchesUncheckedUpdateWithoutGroupsInput = {
 export type BranchesCreateWithoutStudentsInput = {
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   center: Prisma.CentersCreateNestedOneWithoutBranchesInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseCreateNestedManyWithoutBranchInput
@@ -1038,9 +1044,9 @@ export type BranchesUncheckedCreateWithoutStudentsInput = {
   center_id: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutBranchInput
   teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutBranchInput
@@ -1097,9 +1103,9 @@ export type BranchesCreateManyCenterInput = {
   id?: number
   name: string
   phone: string
-  create_at: Date | string
+  create_at?: Date | string
   update_at?: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
 }
 
 export type BranchesUpdateWithoutCenterInput = {

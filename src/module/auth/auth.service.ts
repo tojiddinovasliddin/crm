@@ -2,32 +2,42 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { LoginDto } from './dto/login.dto.js';
 import argon from "argon2"
 import { PrismaService } from '../../core/database/prisma.service.js';
-import { access } from 'fs';
 import { JwtService } from '@nestjs/jwt';
-
 
 @Injectable()
 export class AuthService {
-    constructor(private prisma:PrismaService,
-        private jwtService :JwtService
-    ){}
-    async login(logindto:LoginDto){
+    constructor(private prisma: PrismaService,
+        private jwtService: JwtService) { }
 
-        const checkUser = await this.prisma.superadmin.findFirst({
-            where:{
-                phone : logindto.phone
+    async checkLogin(login: any, pass: string) {
+        const { password, create_at, update_at, ...data } = login
+        if (await argon.verify(login.password, pass)) {
+            return {
+                success: true,
+                message: "You are logged in successfully",
+                role: data.role,
+                accessToken: this.jwtService.sign(data, { secret: process.env.SECRET_KEY }),
             }
+        }
+        else {
+            throw new NotFoundException('Login or password incorrect')
+        }
+    }
+    async login(login: LoginDto) {
+        const checkSuperAdmin = await this.prisma.superadmin.findUnique({
+            where: { login: login.login }
         })
-        if(!checkUser){
-            throw new NotFoundException("phone or password incorrect")
+        if (checkSuperAdmin) {
+            return this.checkLogin(checkSuperAdmin, login.password)
         }
-        if(!await argon.verify(checkUser.password,logindto.password)){
-                throw new NotFoundException("phone or password incorrect")
+        const checkCreator = await this.prisma.creator.findUnique({
+            where: { login: login.login }
+        })
+        if (checkCreator) {
+            return this.checkLogin(checkCreator, login.password)
         }
-        return{
-            success:true,
-            message:"You are login",
-            accessTokent: this.jwtService.sign(checkUser,{secret:process.env.SECRET_KEY,})
+        else{
+            throw new NotFoundException('Login or password incorrect')
         }
     }
 }

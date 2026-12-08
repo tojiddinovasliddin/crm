@@ -1,10 +1,10 @@
-import { ApiProperty } from "@nestjs/swagger"
-import { IsOptional, IsPhoneNumber, IsString, IsStrongPassword, MaxLength, MinLength } from "class-validator"
+import { ApiProperty } from "@nestjs/swagger";
+import { IsString, MaxLength, MinLength } from "class-validator";
 
 export class CreateCenterDto {
-    @ApiProperty({example:"Asliddin"})
+    @ApiProperty({example:'najot talim'})
     @IsString()
     @MinLength(3)
-    @MaxLength(30)
-    name:string   
+    @MaxLength(40)
+    name:string
 }

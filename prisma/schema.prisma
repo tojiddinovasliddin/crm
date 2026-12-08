@@ -52,14 +52,16 @@ model Centers {
 
 model Creator {
   id        Int      @id @default(autoincrement())
-  name      String   @unique
+  fullname  String
   phone     String   @unique
   photo     String?
+  login     String?  @unique
   password  String
+  center_id Int      @unique
+  role      Role     @default(CREATOR)
   status    Status   @default(ACTIVE)
   create_at DateTime @default(now())
   update_at DateTime @updatedAt
-  center_id Int @unique
   center    Centers  @relation(fields: [center_id], references: [id])
 
   @@map("creator")
@@ -67,12 +69,12 @@ model Creator {
 
 model Branches {
   id        Int        @id @default(autoincrement())
-  center_id Int        @unique
-  name      String     @unique
+  center_id Int
+  name      String
   phone     String     @unique
-  create_at DateTime
+  create_at DateTime   @default(now())
   update_at DateTime   @updatedAt
-  status    Status
+  status    Status     @default(ACTIVE)
   center    Centers    @relation(fields: [center_id], references: [id])
   rooms     Room[]
   courses   Course[]
@@ -81,6 +83,7 @@ model Branches {
   students  Student[]
   staffs    Staff[]
 
+  @@unique([center_id, name])
   @@map("branches")
 }
 
@@ -90,6 +93,7 @@ model Superadmin {
   password   String
   phone      String
   email      String
+  login      String?  @unique
   date_birth DateTime
   role       Role
   status     Status   @default(ACTIVE)
@@ -104,11 +108,13 @@ model Staff {
   fullname   String
   role       Role
   branch_id  Int
-  photo      String
-  email      String
+  photo      String?
+  email      String  
+  login      String?  @unique
+  password   String
   date_birth DateTime
   phone      String
-  status     Status
+  status     Status   @default(ACTIVE)
   create_at  DateTime @default(now())
   update_at  DateTime @updatedAt
   branch     Branches @relation(fields: [branch_id], references: [id])
@@ -141,7 +147,7 @@ model Course {
   decription       String
   create_at        DateTime @default(now())
   update_at        DateTime @updatedAt
-  status           Status
+  status           Status   @default(ACTIVE)
   branch           Branches @relation(fields: [branch_id], references: [id])
   groups           Group[]
 
@@ -157,6 +163,7 @@ model Teachers {
   fullname      String
   date_birth    DateTime
   photo         String?
+  login         String?        @unique
   password      String
   create_at     DateTime       @default(now())
   update_at     DateTime       @updatedAt
@@ -213,6 +220,7 @@ model Student {
   email         String
   fullname      String
   date_birth    DateTime
+  login         String?        @unique
   gender        Gender
   photo         String
   password      String
